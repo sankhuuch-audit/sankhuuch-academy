@@ -194,7 +194,8 @@ $('#demo').onclick = async () => {
   } catch (e) { clearAll(); location.hash = ''; toast('Жишээг ачаалж чадсангүй. Дахин оролдоно уу.'); }
 };
 $('#go').onclick = () => start();                 // файл дутуу ч зогсоохгүй, алдаа гэж харуулахгүй: чатад энгийнээр дурдана
-function start(){ $('#miss').innerHTML = ''; result = null; if (files.every(f => f.scan || f.err) && check) run(); else { waiting = true; busyOn(); } }
+function start(){ $('#miss').innerHTML = ''; waitR = null; typing = false; live = ''; result = null;      // чатын дуусаагүй тооцоог орхино, эс бөгөөс үр дүн нь түүнд очиж дэлгэц гацна
+  if (files.every(f => f.scan || f.err) && check) run(); else { waiting = true; busyOn(); } }
 
 // ---------------------------------------------------------------- боловсруулалт
 function busyOn(){
@@ -213,8 +214,8 @@ function onResult(res){
   if (waitR){ const w = waitR; waitR = null; if (res.error) return w.no(res.error); keepQ(res); return w.ok(res); }        // чат дундуур дахин бодсон
   if (res.error){ fail('Тайлан гаргахад алдаа гарлаа.', res.error); return; }
   const again = view === 'rep' && !!result; busy = false; keepQ(res); $('#out').classList.remove('busy');
-  if (again || demo){ draw(); if (again) toast('Тайлан шинэчлэгдлээ'); else show('rep'); return; }
-  chatStart();
+  try { if (again || demo){ draw(); if (again) toast('Тайлан шинэчлэгдлээ'); else show('rep'); return; }
+    chatStart(); } catch (e) { fail('Тайлан гаргахад алдаа гарлаа.', String(e && e.message || e)); }      // хэзээ ч чимээгүй гацахгүй
 }
 
 const TEXTY = ['part', 'amount', 'text'];               // сонголт нь дүн шаарддаг
