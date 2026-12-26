@@ -355,7 +355,7 @@ function drawDl(){
   if (!$('#dl')) return;
   const err = out && out.error;
   for (const b of document.querySelectorAll('[data-dl]')){ const k = b.dataset.dl; b.disabled = !accepted || !!err || !!want || (out && k === 'pdf' && !out.pdf); b.textContent = want === k ? 'Бэлтгэж байна…' : k === 'pdf' ? 'PDF татах' : 'Excel татах'; }
-  $('#dlh').textContent = err ? 'Файл үүсгэхэд алдаа гарлаа: ' + err : out && !out.pdf ? 'PDF гарсангүй. Excel-ээ нээгээд PDF болгож хадгална уу.' : want ? 'Бэлэн болмогц татагдана.' : '';
+  $('#dlh').textContent = err ? 'Файл үүсгэхэд алдаа гарлаа: ' + err : out && !out.pdf ? 'PDF гарсангүй. Excel-ээ нээгээд PDF болгож хадгална уу.' : want ? (result && result.journal_rows > 8000 ? `Гүйлгээ олон (${fmt(result.journal_rows)} мөр) тул хэдэн минут болно. Хуудсаа хаахгүй хүлээнэ үү, бэлэн болмогц татагдана.` : 'Бэлэн болмогц татагдана.') : '';
 }
 $('#out').addEventListener('click', ev => {
   const d = ev.target.closest('[data-dl]'); if (d){ if (out && !out.error) save(d.dataset.dl); else { want = d.dataset.dl; drawDl(); } return; }
